@@ -1,0 +1,3 @@
+# Independent service repositories with a central workspace
+
+FinCore will keep `fincore` as its cross-service workspace and issue tracker, with separate repositories for Customer, Auth, Account, and Transaction. The existing application history is published to `fincore-customer`; the current repository is not renamed because its specification and child-ticket graph already live here. Each service owns its implementation and database, while the central workspace coordinates architecture and integrated validation. This preserves existing issue links and allows future service changes to evolve independently, at the cost of retaining historical application commits in both the central Git history and the Customer repository.

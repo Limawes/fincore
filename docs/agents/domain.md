@@ -1,25 +1,27 @@
 # Domain Docs
 
-How the engineering skills should consume this repo's domain documentation when exploring the codebase.
+How engineering agents should consume domain documentation in this workspace and its service repositories.
 
 ## Before exploring, read these
 
-- **`GLOSSARY.md`** at the repo root, or
-- **`GLOSSARY-MAP.md`** at the repo root if it exists: it points at one `GLOSSARY.md` per context. Read each one relevant to the topic.
-- **`docs/adr/`**: read ADRs that touch the area you're about to work in.
+- In this central workspace, read **`GLOSSARY.md`** for shared product language and **`docs/adr/`** for cross-service decisions.
+- In a service repository, also read its root **`GLOSSARY.md`** and **`docs/adr/`** for context-specific terms and decisions.
+- If **`GLOSSARY-MAP.md`** exists in a repository, follow it to the relevant context glossaries.
 
 If any of these files don't exist, **proceed silently**. Don't flag their absence or suggest creating them upfront. The `/domain-modeling` skill creates them lazily when terms or decisions actually get resolved.
 
 ## File structure
 
-Single-context repo (most repos):
+The central workspace describes the shared platform context:
 
 ```
 /
 ├── GLOSSARY.md
 ├── docs/adr/
-└── src/
+└── docs/architecture/
 ```
+
+Each service repository may add its own glossary and ADRs for decisions local to that service. Do not copy service-specific implementation decisions into this workspace's glossary.
 
 ## Use the glossary's vocabulary
 

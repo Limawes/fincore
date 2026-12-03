@@ -1,6 +1,12 @@
 # Issue tracker: GitHub
 
-Issues and specs for this repo live as GitHub issues. Use the `gh` CLI for all operations.
+FinCore uses GitHub Issues across the independent repositories. Use the `gh` CLI for all operations.
+
+## Repository placement
+
+- `Limawes/fincore` owns cross-service specifications, architecture decisions, integration work, and the composed workspace.
+- `Limawes/fincore-customer`, `Limawes/fincore-auth`, `Limawes/fincore-account`, and `Limawes/fincore-transaction` own implementation issues specific to their service.
+- Keep the existing MVP specification and its child issues in `Limawes/fincore`; do not move or recreate them.
 
 ## Conventions
 
@@ -14,7 +20,7 @@ Issues and specs for this repo live as GitHub issues. Use the `gh` CLI for all o
 - **Apply / remove labels**: `gh issue edit <number> --add-label "..."` / `--remove-label "..."`
 - **Close**: post the explanation with `gh issue comment <number> --body "..."`, then `gh issue close <number>`.
 
-Infer the repo from `git remote -v`; `gh` does this automatically when run inside a clone.
+Infer the target repository from `git remote -v`; when in doubt, pass `--repo OWNER/REPO` explicitly. Verify the target before creating an issue.
 
 File issues only into the user's own repo. Never file into `mattpocock/skills` unless the user owns it. In a fork, `gh` can default to the upstream parent, so before the first `gh issue create` of a session, check the target with `gh repo view --json nameWithOwner` and confirm it with the user if it is not their repo.
 
