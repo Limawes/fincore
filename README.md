@@ -28,6 +28,35 @@ The Customer repository contains the complete existing application history. Its 
 
 The current MVP specification and its dependency-linked tickets are tracked in [issue #1](https://github.com/Limawes/fincore/issues/1). The local Compose environment, service behavior, event processing, observability, and integrated CI will be delivered incrementally by those tickets.
 
+## Local development environment
+
+Prerequisites: Docker with Docker Compose v2 and Git.
+
+Start the local infrastructure and application:
+
+```bash
+./scripts/local-up.sh
+```
+
+The workspace composes isolated PostgreSQL databases, Kafka, and the existing
+Customer/Auth application. Service source is bootstrapped from
+`Limawes/fincore-customer` into `.local/` for the Docker build.
+
+Check that the application is reachable:
+
+```bash
+./scripts/smoke-local.sh
+```
+
+Stop the environment and remove local volumes:
+
+```bash
+./scripts/local-down.sh
+```
+
+Copy `.env.example` to `.env` to override host ports. Missing Docker or
+Compose dependencies produce a visible error before startup.
+
 ## License
 
 See [LICENSE](LICENSE).
