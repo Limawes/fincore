@@ -32,7 +32,7 @@ if ! wait_for_app; then
 fi
 
 AUTH_STATUS="$(curl -sS -o /dev/null -w '%{http_code}' -X POST "$APP_URL/fincore/auth/v1.0/login")"
-CUSTOMER_STATUS="$(curl -sS -o /dev/null -w '%{http_code}' "$APP_URL/fincore/api/customer/v1.0/00000000-0000-0000-0000-000000000000")"
+CUSTOMER_STATUS="$(curl -sS -o /dev/null -w '%{http_code}' "$APP_URL/fincore/api/v1/customers/00000000-0000-0000-0000-000000000000")"
 
 if is_app_response "$AUTH_STATUS" && is_app_response "$CUSTOMER_STATUS"; then
   printf 'Customer/Auth application reachable (auth=%s, customer=%s)\n' "$AUTH_STATUS" "$CUSTOMER_STATUS"

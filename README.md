@@ -54,8 +54,10 @@ Stop the environment and remove local volumes:
 ./scripts/local-down.sh
 ```
 
-Copy `.env.example` to `.env` to override host ports. Missing Docker or
-Compose dependencies produce a visible error before startup.
+Copy `.env.example` to `.env` to configure the required external CPF pepper
+and optionally override host ports. The example pepper is for local development
+only; use a private value outside that environment. Missing Docker or Compose
+dependencies produce a visible error before startup.
 
 ## License
 
