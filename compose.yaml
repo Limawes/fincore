@@ -67,7 +67,7 @@ services:
       DB_URL: jdbc:postgresql://postgres-customer:5432/fincore_customer
       DB_USERNAME: fincore
       DB_PASSWORD: fincore
-      CPF_PEPPER: ${CPF_PEPPER:?Set CPF_PEPPER in the environment or .env file}
+      CUSTOMER_CPF_PEPPER: ${CUSTOMER_CPF_PEPPER:?Set CUSTOMER_CPF_PEPPER in the environment or .env file}
       SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:29092
       MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE: health,info
     ports:
